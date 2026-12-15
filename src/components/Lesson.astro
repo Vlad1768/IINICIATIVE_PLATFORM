@@ -1,0 +1,147 @@
+---
+import ClubScene from "./ClubScene.astro";
+import Icon from "./Icon.astro";
+import { seminar } from "../content/seminar";
+import ExamExample from "./ExamExample.astro";
+import ProjectExample from "./ProjectExample.astro";
+import Intro from "../content/first-lesson.md";
+import SampleSlide from "./SampleSlide.astro";
+import SeminarCard from "./SeminarCard.astro";
+import { lessons, tracks } from "../content/courses";
+const { lesson, index } = Astro.props;
+const track = tracks.find((t) => t.id === lesson.track)!;
+const route = lessons.filter((l) => l.track === track.id);
+---
+
+<section data-panel={lesson.id} class="inside lesson-view" hidden>
+  <a class="back" href={"#track-" + track.id}
+    ><Icon name="back" size={16} />{track.title}</a
+  >
+  <div class="lesson-layout">
+    <article class="lesson-body">
+      <div class="eyebrow">
+        <span class="dot"></span>Урок {index + 1} из {route.length}<span
+          class="divider">/</span
+        >{lesson.minutes} мин
+      </div>
+      <h1>{lesson.title}</h1><p class="lede">{lesson.outcome}</p>
+      {lesson.id === "exam" ? <ExamExample /> : <>
+      <a class="button practice-jump" href={"#practice-" + lesson.id}>Перейти к практике <Icon name="arrow" size={17} /></a>
+      <section class="chapter">
+        <h2>Разберём пример</h2>{lesson.id === "lesson" ? <><Intro /><SeminarCard /></> : <div
+          class="example"
+        >
+          <h3>{lesson.exampleName}</h3><p>
+            {lesson.example}
+          </p>
+          {lesson.id === "slides" ? <><ol>
+            <li><strong>Группы видели одну сцену при разном освещении.</strong> На слайде покажи две версии условий рядом.</li>
+            <li><strong>Вопросы после просмотра были одинаковыми.</strong> Изобрази порядок: просмотр, вопросы, пересказ.</li>
+            <li><strong>Число верных деталей позволит сравнить группы.</strong> Объясни вслух, какой результат понадобится для проверки гипотезы.</li>
+          </ol><SampleSlide /></> : <ProjectExample lessonId={lesson.id} />}
+        </div>}
+      </section>
+      <section class="chapter">
+        <h2>Попробуй в своей нейросети</h2><p>
+          {lesson.id === "lesson" ? <>Вставь тему и конспект, скопируй готовый запрос и отправь в свой обычный чат с ИИ. Для следующих семинаров можно сохранить <a href="#skill-lesson">скилл «Карточка к семинару»</a>.</> : lesson.id === "slides" ? <>Открой <a href="#skill-ranepa-slides">скилл «Презентация РАНХиГС»</a>. Для текстового чата приложи TXT. Если используешь среду для сборки PowerPoint, возьми ZIP с шаблоном. Подставь свой доклад, карточку из первого урока или оставь учебный пример.</> : <>Если пробуешь впервые, <a href={"#skill-" + lesson.id}>настрой скилл из библиотеки</a>. Для следующей задачи достаточно короткого запроса и своих материалов.</>}
+        </p>
+        <div
+          class="workbench"
+          data-workbench
+          data-copy-scope
+          data-template={lesson.template}
+          data-seed={lesson.seed}
+        >
+          <label for={"topic-" + lesson.id}>{lesson.id === "test" ? "Вставь карточку, которую получил в своей нейросети" : lesson.field}</label>
+          {lesson.id === "test" ? <>
+            <textarea id="topic-test" data-topic rows="4" placeholder="Кто будет пользоваться проектом? Что он сделает? Как проверить результат?"></textarea>
+            <button type="button" class="secondary-action" data-use-example>Взять пример</button>
+          </> : lesson.id === "lesson" ?
+            <textarea id="topic-lesson" data-topic rows="3" maxlength="240" autocomplete="off">{lesson.seed}</textarea>
+          : <input data-topic
+            id={"topic-" + lesson.id}
+            type="text"
+            maxlength={lesson.track === "build" ? undefined : 240}
+            value={lesson.seed}
+            autocomplete="off"
+          />}
+          {lesson.id === "lesson" && <>
+            <label for="seminar-notes">Конспект для карточки</label>
+            <textarea id="seminar-notes" data-notes rows="6" spellcheck="true">{seminar.notes.map(([name, text]) => name + ". " + text).join("\n\n")}</textarea>
+          </>}
+          {lesson.id === "slides" && <>
+            <label for="slides-notes">Текст доклада или карточки</label>
+            <textarea id="slides-notes" data-notes rows="5">{lesson.example}</textarea>
+          </>}
+          <small class="draft-hint">Черновик сохраняется в этой вкладке.</small>
+          <button class="button" type="button" data-copy
+            ><Icon name="copy" size={17} />Скопировать запрос</button
+          ><p class="copy-status" role="status"></p>
+          <div class="prompt-paper">
+            <div class="micro">Твой запрос</div>
+            <p class="prompt-text" id={"prompt-" + lesson.id}>{lesson.template.replace("{тема}", lesson.seed)}</p>
+            <button type="button" class="secondary-action" data-toggle-prompt
+              aria-expanded="false" aria-controls={"prompt-" + lesson.id} hidden>Показать целиком</button>
+          </div>
+        </div>
+        {lesson.id === "slides" && <div class="example">
+          <h3>Исправь один слайд</h3>
+          <p>Например, ИИ предложил заголовок «При ярком свете свидетели запоминают больше». В учебном докладе есть только описание опыта. Замени заголовок на «Сравнение пересказов поможет проверить роль освещения».</p>
+          <p>В своём плане проверь один спорный тезис и попроси ИИ внести твою правку. В текстовом чате сохрани заголовки и заметки. В среде со сборкой попроси скилл создать PPTX, открой файл и проверь читаемость слайдов.</p>
+        </div>}
+        {lesson.id === "test" && <p><strong>Как открыть страницу.</strong> Если в твоём чате есть предпросмотр кода, запусти его. Или скопируй HTML из ответа в текстовый редактор, сохрани файл как <code>index.html</code> в кодировке UTF-8 и открой его в браузере.</p>}
+        <p class="tool-links">
+          Открыть чат<a
+            href="https://alice.yandex.ru/"
+            rel="noopener noreferrer"
+            target="_blank">Алиса AI ↗</a
+          ><a
+            href="https://giga.chat/"
+            rel="noopener noreferrer"
+            target="_blank">GigaChat ↗</a>
+        </p>
+      </section>
+      </>}
+      <section class="chapter finish">
+        <h2>Что получилось?</h2><p>{lesson.finish}</p>
+        {lesson.id === "project" && <div class="workbench">
+          <label for="project-result">Твоя карточка для прототипа</label>
+          <textarea id="project-result" rows="4" placeholder="Кто, действие, критерий успеха"></textarea>
+          <small class="draft-hint" id="project-result-hint">Черновик общий для двух проектных уроков в этой вкладке.</small>
+        </div>}
+        <button
+          class="button"
+          data-complete={lesson.id}
+          type="button">Завершить урок <Icon name="check" size={17} /></button
+        >
+        <div class="finished" role="status" hidden>
+          <img data-win-art alt="" width="72" height="72" hidden /><div>
+            <strong data-win-label></strong><p data-finish-hint></p>
+            <a class="text-action" href="#achievements"><span data-finish-next>Мои достижения</span><Icon name="arrow" size={17} /></a>
+          </div>
+        </div>
+      </section>
+    </article>
+    <aside class="course-aside">
+      <div class="micro">В этом треке</div><h2>{track.title}</h2><ol>
+        {
+          route.map((l, i) => (
+            <li>
+              <a
+                class:list={[l.id === lesson.id && "current"]}
+                href={"#" + l.id}
+                aria-current={l.id === lesson.id ? "step" : undefined}
+              >
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {l.id === "slides" ? "Доклад в слайды" : l.title}
+              </a>
+            </li>
+          ))
+        }
+      </ol><a class="text-action" href="#achievements"
+        >Мой прогресс <Icon name="arrow" size={16} /></a>
+      {lesson.id === "project" && <ClubScene name="idea" />}
+      {lesson.id === "test" && <ClubScene name="bug" />}
+    </aside>
+  </div>
+</section>

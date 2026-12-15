@@ -1,0 +1,10 @@
+# Keep the original bytes across platforms, including bundled skill downloads.
+* -text whitespace=cr-at-eol
+*.gif binary
+*.mp4 binary
+*.pdf binary
+*.png binary
+*.ttf binary
+*.webp binary
+*.woff2 binary
+*.zip binary

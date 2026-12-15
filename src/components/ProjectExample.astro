@@ -1,0 +1,28 @@
+---
+const { lessonId } = Astro.props;
+---
+{lessonId === "project" ? <>
+  <dl class="idea-choices">
+    <dt>Карта корпуса</dt><dd>Можно увидеть, куда идти. Для первого теста придётся найти план этажа и отметить каждую точку.</dd>
+    <dt>Список с фильтром</dt><dd>Достаточно двух вымышленных мест. Уже можно проверить, найдёт ли Лена подходящее место по типу занятия.</dd>
+  </dl>
+  <h4>Карточка выбранной идеи</h4>
+  <ol class="idea-lines">
+    <li><strong>Кто.</strong> Студент с получасовым перерывом.</li>
+    <li><strong>Действие.</strong> Выбирает «Почитать в тишине» и получает название места.</li>
+    <li><strong>Успех.</strong> Без подсказки называет место, где сможет почитать.</li>
+  </ol>
+</> : <div class="place-example">
+  <label for="place-goal">Что хочешь сделать между парами?</label>
+  <select id="place-goal">
+    <option value="">Выбери занятие</option>
+    <option value="quiet">Почитать в тишине</option>
+    <option value="group">Обсудить проект с командой</option>
+    <option value="call">Провести видеозвонок</option>
+  </select>
+  <div class="place-result" aria-live="polite" aria-atomic="true">
+    <strong data-place-title>Место для занятия</strong>
+    <p data-place-text>Выбери занятие, чтобы посмотреть результат.</p>
+  </div>
+  <small>Места в этом примере вымышлены.</small>
+</div>}

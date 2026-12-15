@@ -1,0 +1,96 @@
+---
+import Icon from "./Icon.astro";
+import { lessons, tracks } from "../content/courses";
+import { materials } from "../content/library";
+---
+<p class="lede">Выбери нейросеть и скачай скилл для своего урока. После настройки достаточно назвать задачу и дать свои материалы.</p>
+<div class="skill-setup">
+  <label for="skill-service">Моя нейросеть</label>
+  <select id="skill-service">
+    <option value="chatgpt">ChatGPT</option><option value="giga">GigaChat</option>
+    <option value="alice">Алиса AI</option><option value="claude">Claude</option>
+  </select>
+  <details data-install-guide>
+    <summary>Как добавить скилл <span data-guide-name>в ChatGPT</span></summary>
+    <div data-service="chatgpt">
+      <ol>
+        <li>Скачай ZIP нужного скилла из карточки ниже.</li>
+        <li>В боковом меню ChatGPT открой «Плагины» (Plugins), выбери Skills, затем Add и Upload from your computer. Загрузи архив и дождись проверки.</li>
+        <li>Проверь, что навык появился в Installed. Начни новый чат в том же рабочем пространстве и отправь фразу из карточки. ChatGPT может сам подобрать навык под задачу.</li>
+      </ol>
+      <p>Раздел доступен в поддерживаемых пространствах Business, Enterprise, Healthcare и Edu. Доступом к загрузке управляет администратор.</p>
+      <p><strong>Если вкладки Skills нет.</strong> Создай проект в ChatGPT. Скачай TXT из карточки и один раз добавь его содержимое в инструкции проекта через его настройки. Начинай новые чаты внутри этого проекта.</p>
+      <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener noreferrer">Справка OpenAI о скиллах ↗</a>
+      <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">Инструкции проекта ↗</a>
+    </div>
+    <div data-service="giga" hidden>
+      <ol>
+        <li>Для обычного GigaChat скачай TXT нужного скилла из карточки ниже.</li>
+        <li>Открой диалог в GigaChat, прикрепи файл и напиши «Работай по приложенной инструкции». Добавь задачу из урока.</li>
+        <li>Для следующей задачи вернись в этот же диалог. Установку ZIP сразу для всех обычных чатов справка сервиса не описывает.</li>
+      </ol>
+      <p><strong>Если у клуба есть GigaAgent с модулем скиллов.</strong> Скачай ZIP. В настройках агента открой «Скиллы», нажми «Загрузить» и выбери архив. Убедись, что скилл включён. Начни новый диалог с этим агентом и отправь запрос из карточки.</p>
+      <a href="https://giga.chat/help/articles/work-with-docs" target="_blank" rel="noopener noreferrer">Файлы в GigaChat ↗</a>
+      <a href="https://github.com/ai-forever/giga_agent/blob/main/front/src/components/settings-page/skills.tsx" target="_blank" rel="noopener noreferrer">Загрузка скиллов в GigaAgent ↗</a>
+    </div>
+    <div data-service="alice" hidden>
+      <ol>
+        <li>Для текстового урока скачай «Описание персонажа» из карточки и открой файл.</li>
+        <li>В Алисе открой «Персонажи», нажми «Создать своего», укажи название скилла и один раз вставь текст файла в поле «Описание». Сохрани персонажа.</li>
+        <li>Выбери его в списке, нажми «Начать общение» и отправь задачу. Конспект или фрагмент лекции передай текстом. Настройки действуют в разговоре с выбранным персонажем.</li>
+      </ol>
+      <p><strong>Для прототипа с кодом.</strong> Персонажи работают только с текстом и не пишут код. В обычном чате с Алисой прикрепи TXT скилла и попроси собрать страницу. Возвращайся к этому диалогу для доработок.</p>
+      <p><strong>В Алисе AI для бизнеса.</strong> Скачай полную инструкцию TXT, приложи к сообщению «Создай навык по этому файлу» и дай навыку название из карточки. Для следующей задачи попроси применить сохранённый навык.</p>
+      <p><strong>Если есть доступ к Yandex AI Studio.</strong> В Agent Core открой «Навыки», нажми «Создать навык» и загрузи ZIP. В Agent Atelier выбери текстового агента, в поле «Навыки» добавь скилл и сохрани версию. Правила будут доступны этому агенту.</p>
+      <a href="https://alice.yandex.ru/support/ru/assistant/chat/characters" target="_blank" rel="noopener noreferrer">Персонажи Алисы ↗</a>
+      <a href="https://alice.yandex.ru/support/ru/assistant/chat/files.html" target="_blank" rel="noopener noreferrer">Файлы в чате с Алисой ↗</a>
+      <a href="https://alice.yandex.ru/prompthub/b2b-alice/new/skills_in_alice_ai_for_business" target="_blank" rel="noopener noreferrer">Навыки в Алисе для бизнеса ↗</a>
+      <a href="https://aistudio.yandex.ru/ru/docs/ai-studio/operations/agents/skills-create-ui" target="_blank" rel="noopener noreferrer">Навыки в Yandex AI Studio ↗</a>
+    </div>
+    <div data-service="claude" hidden>
+      <ol>
+        <li>Скачай ZIP выбранного скилла. В Claude открой Customize, затем Skills.</li>
+        <li>Нажми «+», выбери Create skill, затем Upload a skill. Загрузи ZIP и включи навык в списке.</li>
+        <li>Создай новый чат и отправь задачу из карточки. Если раздел скрыт, проверь доступ к созданию файлов и выполнению кода в настройках возможностей или обратись к администратору пространства.</li>
+      </ol>
+      <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener noreferrer">Справка Claude о скиллах ↗</a>
+    </div>
+  </details>
+</div>
+<div class="skill-library">
+  {materials.map(skill => {
+    const lesson = lessons.find(item => item.id === skill.lessonId)!;
+    const track = tracks.find(item => item.id === lesson.track)!;
+    const zip = "/skills/" + skill.filename + ".zip";
+    const txt = "/skills/" + skill.filename + ".txt";
+    const persona = "data:text/plain;charset=utf-8," + encodeURIComponent(skill.persona);
+    return <article class="library-skill" tabindex="-1" id={"skill-" + lesson.id}>
+      <div class="micro">{track.title}</div><h2>{skill.title}</h2>
+      <p class="skill-author">Автор в демоверсии · {skill.demoAuthor}</p>
+      <p>{skill.output}</p>
+      <div class="skill-downloads">
+        <div data-service="chatgpt claude"><a class="button" href={zip} download={skill.filename + ".zip"}>Скачать скилл · ZIP</a> <a data-service="chatgpt" href={txt} download={skill.filename + ".txt"}>TXT для проекта</a></div>
+        <div data-service="giga" hidden><a class="button" href={txt} download={skill.filename + ".txt"}>Для обычного чата · TXT</a> <a href={zip} download={skill.filename + ".zip"}>Для GigaAgent · ZIP</a></div>
+        <div data-service="alice" hidden>
+          {lesson.id === "test"
+            ? <a class="button" href={txt} download={skill.filename + ".txt"}>Полная инструкция · TXT</a>
+            : <a class="button" href={persona} download={skill.filename + "-alice.txt"}>Описание персонажа · TXT</a>}
+          {lesson.id !== "test" && <a href={txt} download={skill.filename + ".txt"}>Полная инструкция · TXT</a>}
+          <a href={zip} download={skill.filename + ".zip"}>Для AI Studio · ZIP</a>
+        </div>
+      </div>
+      <div class="skill-input"><strong>Что понадобится</strong><p>{skill.input}</p></div>
+      <div class="skill-input"><strong>Как вызвать</strong><p>«{skill.invocation}»</p></div>
+      <a class="text-action" href={"#practice-" + lesson.id}>{lesson.id === "exam" ? "К примеру билета" : "К практике"} <Icon name="arrow" size={16} /></a>
+    </article>;
+  })}
+  <article class="library-skill" id="skill-ranepa-slides" tabindex="-1">
+    <div class="micro">Учёба</div><h2>Презентация РАНХиГС</h2>
+    <p>Преврати доклад в слайды в шаблоне Академии. В архиве есть макеты, сборка PowerPoint и проверка вёрстки. Для текстового чата скачай инструкцию по подготовке плана и заметок.</p>
+    <div class="skill-downloads"><div><a class="button" href="/skills/ranepa-slides.zip" download="ranepa-slides.zip">Скачать скилл · ZIP</a>
+      <a href="/skills/ranepa-slides.txt" download="ranepa-slides.txt">Для текстового чата · TXT</a></div></div>
+    <div class="skill-input"><strong>Что понадобится</strong><p>Текст доклада, источники и время выступления. Для сборки PPTX нужна среда с Node.js и pptxgenjs.</p></div>
+    <div class="skill-input"><strong>Как вызвать</strong><p>«Собери из моего доклада презентацию РАНХиГС на семь минут. Добавь заметки для выступления».</p></div>
+    <a class="text-action" href="#practice-slides">К практике со слайдами <Icon name="arrow" size={16} /></a>
+  </article>
+</div>

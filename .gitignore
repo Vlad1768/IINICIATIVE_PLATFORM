@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.netlify/
+.env*
+
+preview-build/
+iinitiative-netlify.zip
+artifacts/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db

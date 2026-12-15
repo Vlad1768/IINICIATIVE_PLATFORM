@@ -1,0 +1,17 @@
+---
+import Icon from "./Icon.astro";
+import { lessons } from "../content/courses";
+const { track } = Astro.props;
+---
+
+<a class:list={["track-card", track.id]} href={"#track-" + track.id}>
+  <div class="tile-art" aria-hidden="true">
+    <img src={"/art/emoji/" + track.id + ".svg"} width="88" height="88" alt="" />
+  </div>
+  <div class="tile-copy">
+    <div class="metadata">
+      <span>{lessons.filter(l => l.track === track.id).length} урока</span><i></i><span>{track.minutes} мин</span>
+    </div><h3>{track.title}</h3><p>{track.description}</p>
+    <span class="track-summary">{track.id === "study" ? "Семинар, экзамен, слайды" : "От идеи до прототипа"}</span>
+  </div><span class="card-arrow"><Icon name="diagonal" size={17} /></span>
+</a>

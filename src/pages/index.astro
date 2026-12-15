@@ -1,0 +1,469 @@
+---
+import "../styles/theme.css";
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import HeaderWordmark from "../components/HeaderWordmark.astro";
+import Lesson from "../components/Lesson.astro";
+import ClubScene from "../components/ClubScene.astro";
+import TrackCard from "../components/TrackCard.astro";
+import SkillLibrary from "../components/SkillLibrary.astro";
+import { tracks, lessons } from "../content/courses";
+import { materials } from "../content/library";
+import { pointsPerAward } from "../content/scoring";
+const awardCards = [
+  { id: "first", title: "Первый шаг", rule: "Нажми «Завершить урок» в конце любого урока.", link: "#tracks", action: "Выбрать урок", art: "/art/awards/first.webp" },
+  { id: "study", title: "Глубокое погружение", rule: "Пройди все три урока трека «Учёба».", link: "#track-study", action: "К треку «Учёба»", art: "/art/awards/study.webp" },
+  { id: "build", title: "Первый запуск", rule: "Пройди оба урока трека «Первый проект с ИИ».", link: "#track-build", action: "К проектному треку", art: "/art/awards/build.webp" },
+];
+const nav = [
+  ["home", "Практикум"],
+  ["tracks", "Треки"],
+  ["library", "Библиотека"],
+  ["works", "Работы"],
+  ["rating", "Рейтинг"],
+  ["achievements", "Достижения"],
+];
+const lib = [
+  ["library", "Материалы"],
+  ["tools", "Сервисы"],
+];
+---
+
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    /><meta
+      name="description"
+      content="Практикум студенческого клуба «ИИнициатива» Президентской академии. Короткие текстовые уроки для учёбы и первого проекта."
+    /><meta name="theme-color" content="#100e13" />
+    <script is:inline>
+      // Choose the saved palette before the first paint, including in the offline file.
+      try {
+        if (localStorage.getItem("iinitiative-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {}
+    </script>
+    <meta
+      name="robots"
+      content="noindex"
+    /><link rel="icon" type="image/webp" href="/art/club-logo.webp" /><title>Практикум · ИИнициатива</title></head
+  >
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="#home" aria-label="ИИнициатива, на главную">
+          <HeaderWordmark />
+        </a>
+        <button class="menu-button" type="button" aria-label="Разделы курса" aria-haspopup="dialog" aria-expanded="false" aria-controls="course-menu">
+          <Icon name="menu" size={18} /><span>Разделы</span>
+        </button>
+      </div>
+    </header>
+    <dialog id="course-menu" aria-labelledby="menu-heading">
+      <div class="drawer-top">
+        <h2 id="menu-heading">Разделы курса</h2>
+        <button class="drawer-close" type="button" aria-label="Закрыть разделы курса" autofocus><Icon name="close" size={20} /></button>
+      </div>
+      <nav class="drawer-nav" aria-label="Навигация по курсу">
+        <div class="drawer-main">
+          {nav.map(([id, label]) => <a href={"#" + id} data-destination={id}><img src={"/art/sections/" + id + ".webp"} width="48" height="48" alt="" /><span>{label}</span><Icon name="arrow" size={15} /></a>)}
+        </div>
+      </nav>
+      <div class="drawer-settings">
+        <button type="button" class="setting" data-motion-switch role="switch" aria-checked="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9h4m-6 4h6m-4 4h4M11 4l11 8-11 8Z" />
+          </svg>
+          Анимации
+          <span class="switch-rail" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="setting" data-theme-switch role="switch" aria-checked="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z" />
+            <path d="M18 3v5m-2.5-2.5h5" />
+          </svg>
+          Тёмная тема
+          <span class="switch-rail" aria-hidden="true"></span>
+        </button>
+      </div>
+    </dialog>
+    <svg class="scene-filters" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- On light paper the luminous red channel becomes deep red ink.
+             Shift near-black video noise to white for clean multiplication. -->
+        <filter id="scene-ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+          <feColorMatrix type="matrix" values="
+           -.35 -.39 -.05 0 1.055
+          -1.10  .02  .01 0 1.065
+           -.90 -.08  .04 0 1.065
+            0    0    0   1 0" />
+        </filter>
+      </defs>
+    </svg>
+    <main class="shell" id="content" tabindex="-1">
+      <section data-panel="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="hero-identity">
+              <div class="hero-mascot">
+                <img src="/art/club-logo.webp" width="452" height="308" alt="Красный пиксельный осьминог обвивает две белые буквы И" />
+                <canvas width="226" height="154" aria-hidden="true"></canvas>
+                <button class="mascot-toggle" hidden type="button" aria-label="Остановить анимацию осьминога" title="Остановить анимацию осьминога">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                    <path class="pause-icon" d="M3 3h3v10H3zm7 0h3v10h-3z" />
+                    <path class="play-icon" d="M4 2v12l9-6z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="club-signature">Студенческий клуб «ИИнициатива» Президентской академии</div>
+            </div>
+            <h1>Попробуй ИИ<br /><em>на своей задаче.</em></h1>
+            <p>
+              В первом уроке за 8 минут превратишь конспект в карточку к семинару. Начни с готового примера или возьми свой предмет.
+            </p>
+            <div class="hero-actions">
+              <a data-hero-action class="button" href="#lesson"
+                ><span>Сделать карточку к семинару</span><Icon name="arrow" size={19} /></a
+              ><div class="quiz-entry">
+                <a class="secondary-action" href="#quiz" data-start aria-describedby="quiz-entry-hint">Подобрать другой урок</a>
+                <small id="quiz-entry-hint">3 вопроса о цели, опыте и времени</small>
+              </div>
+            </div>
+            <a class="secondary-action" data-previous-lesson hidden></a>
+          </div>
+        </div>
+        <div class="section-title">
+          <h2>Что хочешь сделать?</h2><a class="text-action" href="#roadmap"
+            >Все {lessons.length} уроков <Icon name="arrow" size={16} /></a>
+        </div>
+        <div class="track-grid home-tracks">
+          {tracks.map((track) => <TrackCard track={track} />)}
+        </div>
+        <div class="resource-strip">
+          <Icon name="folder" /><div>
+            <strong>Библиотека скиллов</strong><span
+              >Скачай скилл и настрой свою нейросеть для практики.</span>
+          </div><a class="text-action" href="#library"
+            >В библиотеку <Icon name="arrow" size={16} /></a>
+        </div>
+        <section class="home-about" aria-labelledby="about-club">
+          <h2 id="about-club" tabindex="-1">О клубе</h2>
+          <div class="about-intro">
+            <p>В «ИИнициативе» студенты Президентской академии учатся работать с ИИ на своих задачах.</p>
+            <p>К первой встрече мы с помощью ИИ подготовили афишу, анкету участника и презентацию клуба.</p>
+          </div>
+          <ClubScene name="campus" />
+          <div class="about-more">
+            <div class="about-links">
+              <a class="text-action" href="#works">Работы участников <Icon name="arrow" size={16} /></a>
+              <a class="text-action" href="https://t.me/addemoji/AInitiative" target="_blank" rel="noopener noreferrer">Эмодзи клуба в Telegram <Icon name="diagonal" size={16} /></a>
+            </div>
+            <details>
+              <summary>Подробнее о клубе</summary>
+              <p>На встречу можно принести конспект сложной лекции или идею сайта, которого тебе не хватает в Академии. Опыт программирования для этого не нужен.</p>
+              <p>На таких примерах разбираем, как поставить задачу нейросети, проверить её ответ и решить, что стоит переделать. Свой результат можно показать в чате клуба и обсудить с ребятами.</p>
+              <p>В практикуме можно взять готовый скилл, то есть инструкцию для своей нейросети. В демоверсии Евгений делится скиллами для подготовки к семинару и экзамену, а Роман показывает, как выбрать первую функцию проекта и собрать прототип на одной странице.</p>
+            </details>
+          </div>
+        </section>
+      </section>
+      <section data-panel="quiz" class="inside narrow" hidden>
+        <a class="back" href="#home"
+          ><Icon name="back" size={16} />В практикум</a
+        ><div class="eyebrow"><span class="dot"></span>Подбор трека</div><h1>
+          С чего начать?
+        </h1><form class="quiz" id="quiz-form">
+          <div class="quiz-top">
+            <span id="quiz-progress"></span><div
+              class="meter"
+              aria-hidden="true"
+            >
+              <i></i><i></i><i></i>
+            </div>
+          </div><fieldset id="quiz-step"></fieldset><div class="quiz-actions">
+            <button class="button" id="quiz-next" disabled>Дальше</button
+            ><button
+              type="button"
+              class="secondary-action"
+              id="quiz-back"
+              hidden>Назад</button>
+          </div>
+        </form>
+      </section>
+      <section data-panel="recommend" class="inside narrow" hidden>
+        <a class="back" href="#quiz" data-start
+          ><Icon name="back" size={16} />Изменить ответы</a
+        ><div class="eyebrow"><span class="dot"></span>Результат опроса</div><h1
+        >
+          Подходящий урок
+        </h1><div class="recommend">
+          <img data-track-icon="study" src="/art/emoji/study.svg" alt="" width="60" height="60" />
+          <img data-track-icon="build" src="/art/emoji/build.svg" alt="" width="60" height="60" hidden />
+          <h2 data-recommend-title></h2><p
+            data-recommend-reason
+          >
+          </p><a class="button" data-recommend-action href="#lesson"
+            ><span>Открыть урок</span><Icon name="arrow" size={17} /></a>
+          <a class="text-action" data-next-recommendation hidden></a>
+        </div><a class="back" href="#tracks"
+          >Посмотреть оба трека <Icon name="arrow" size={16} /></a>
+      </section>
+      <section data-panel="tracks" class="inside" hidden>
+        <div class="eyebrow"><span class="dot"></span>Практикум</div><h1>
+          Учебные треки
+        </h1><p class="lede">
+          Выбери, что хочешь сделать сегодня. В треке «Учёба» три урока, в проектном треке два. В каждом есть пример и практика.
+        </p><div class="track-grid">
+          {tracks.map((track) => <TrackCard track={track} />)}
+        </div><div class="link-row">
+          <a class="text-action" href="#quiz" data-start
+            >Помочь с выбором <Icon name="arrow" size={16} /></a
+          ><a class="text-action" href="#roadmap"
+            >Дорожная карта <Icon name="arrow" size={16} /></a>
+        </div>
+      </section>
+      {
+        tracks.map((track) => (
+          <section data-panel={"track-" + track.id} class="inside" hidden>
+            <>
+              <a class="back" href="#tracks">
+                <Icon name="back" size={16} />
+                Все треки
+              </a>
+              <div class="eyebrow">
+                <span class="dot" />
+                Учебный трек · {track.minutes} мин
+              </div>
+              <h1>{track.title}</h1>
+              <p class="lede">{track.description}</p>
+              <div class="track-layout">
+                <>
+                  <div class="lesson-list">
+                    <h2>Программа трека</h2>
+                    {lessons
+                      .filter((l) => l.track === track.id)
+                      .map((l, i) => (
+                        <a class="lesson-row" href={"#" + l.id}>
+                          <span class="sequence">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <div>
+                            <strong>{l.title}</strong>
+                            <small>
+                              <span data-status={l.id}>Текст и практика</span> ·{" "}
+                              {l.minutes} мин
+                            </small>
+                          </div>
+                          <Icon name="arrow" />
+                        </a>
+                      ))}
+                  </div>
+                  <aside class="outcome">
+                    <>
+                      <Icon name="folder" size={28} />
+                      <div class="micro">Что останется у тебя</div>
+                      <h2>{track.result}</h2>
+                    </>
+                  </aside>
+                </>
+              </div>
+            </>
+          </section>
+        ))
+      }
+      <section data-panel="roadmap" class="inside" hidden>
+        <a class="back" href="#tracks"
+          ><Icon name="back" size={16} />Все треки</a
+        ><h1>Дорожная карта</h1><p class="lede">
+          Уроки можно проходить в своём порядке.
+        </p><div class="track-grid">
+          {
+            tracks.map((t) => (
+              <div class="lesson-list">
+                <h2>{t.title}</h2>
+                {lessons
+                  .filter((l) => l.track === t.id)
+                  .map((l, i) => (
+                    <a class="lesson-row" href={"#" + l.id}>
+                      <span class="sequence">{i + 1}</span>
+                      <div>
+                        <strong>{l.title}</strong>
+                        <small data-status={l.id}>Текст и практика</small>
+                      </div>
+                      <Icon name="arrow" size={16} />
+                    </a>
+                  ))}
+              </div>
+            ))
+          }
+        </div>
+      </section>
+      {
+        tracks.map((t) =>
+          lessons
+            .filter((l) => l.track === t.id)
+            .map((lesson, index) => <Lesson lesson={lesson} index={index} />),
+        )
+      }
+      <section data-panel="achievements" class="inside" hidden>
+        <h1>Достижения</h1>
+        <div class="award-summary"><img data-crown hidden width="56" height="56" alt="" src="/art/emoji/crown.svg" /><strong>Получено значков <span data-earned-total>0 из 3</span></strong><span>Пройдено уроков <span data-total>0 из {lessons.length}</span></span><a class="text-action" href="#rating">Мой рейтинг · <span data-score>0</span> баллов <Icon name="arrow" size={15} /></a></div>
+        <div class="award-gallery">
+          {awardCards.map((award) => (
+            <article class="achievement" data-award={award.id} data-required={lessons.filter(l => l.track === award.id).map(l => l.id).join(" ")}>
+              <div class="award-art"><img src={award.art} width="456" height="456" alt="" /></div>
+              <div class="award-info">
+                <div class="award-meta"><span class="award-state" data-award-state>Пока закрыто</span><span class="award-value">+{pointsPerAward} баллов</span></div>
+                <h2>{award.title}</h2><p>{award.rule}</p>
+                <a class="text-action" href={award.link}>{award.action}<Icon name="arrow" size={15} /></a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="award-storage" data-storage>Прогресс хранится в этом браузере.</p>
+        <button class="quiet" type="button" data-reset-open hidden
+          >Сбросить мой прогресс</button
+        ><div class="reset-confirm" hidden>
+          <p>
+            Сбросить прогресс и ответы опроса в этом браузере, а также черновики тем в этой вкладке?
+          </p><button class="button" type="button" data-reset
+            >Сбросить прогресс</button
+          >
+          <button class="secondary-action" type="button" data-cancel
+            >Отмена</button>
+        </div>
+      </section>
+      {
+        ["library", "tools", "works", "rating"].map((id) => (
+          <section data-panel={id} class="inside" hidden>
+            <>
+              <div class="eyebrow">
+                <span class="dot" />
+                ИИнициатива
+              </div>
+              <h1>
+                {
+                  {
+                    library: "Библиотека",
+                    tools: "Сервисы",
+                    works: "Работы участников",
+                    rating: "Рейтинг",
+                  }[id]
+                }
+              </h1>
+              {lib.some(([n]) => n === id) && <nav class="subnav" aria-label="Разделы библиотеки">
+                {lib.map(
+                  ([n, label]) => (
+                    <a
+                      href={"#" + n}
+                      aria-current={n === id ? "page" : undefined}
+                    >
+                      {label}
+                    </a>
+                  ),
+                )}
+              </nav>}
+            </>
+            {id === "library" && <SkillLibrary />}
+            {id === "tools" && (
+              <>
+                <p class="lede">
+                  Для практики подойдёт любой текстовый чат с ИИ. Открой
+                  привычный сервис и вставь запрос из урока.
+                </p>
+                <div class="materials">
+                  {[
+                    ["Алиса AI", "alice.yandex.ru", "https://alice.yandex.ru/"],
+                    ["GigaChat", "giga.chat", "https://giga.chat/"],
+                  ].map(([title, host, url]) => (
+                    <a
+                      class="lesson-row"
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <div>
+                        <strong>{title}</strong>
+                        <small>{host}</small>
+                      </div>
+                      <Icon name="diagonal" />
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
+            {id === "works" && (
+              <>
+                <p class="lede">В демоверсии свои скиллы представляют Евгений и Роман. Открой нужный скилл в библиотеке, чтобы скачать его для своей нейросети.</p>
+                <h2 class="works-heading">Скиллы из библиотеки</h2>
+                <div class="track-grid">
+                  {materials.map(skill => (
+                    <article class="example work work-skill">
+                      <div class="micro">{skill.demoAuthor}</div>
+                      <h3>{skill.title}</h3>
+                      <p>{skill.output}</p>
+                      <a class="text-action" href={"#skill-" + skill.lessonId} aria-label={"Открыть в библиотеке: " + skill.title}>
+                        Открыть в библиотеке <Icon name="arrow" size={16} />
+                      </a>
+                    </article>
+                  ))}
+                </div>
+                <h2 class="works-heading">Примеры из уроков</h2>
+                <div class="track-grid">
+                  {lessons.filter(l => l.id === "lesson" || l.id === "project").map((l) => (
+                    <article class="example work">
+                      <div class="micro">{l.artifact} · Пример</div>
+                      <h3>{l.exampleName}</h3>
+                      <p>{l.example}</p>
+                      <a class="text-action" href={"#" + l.id}>
+                        Повторить в уроке <Icon name="arrow" size={17} />
+                      </a>
+                    </article>
+                  ))}
+                </div>
+                  <h2 class="works-heading">Анимации клуба для хакатона</h2>
+                  <div class="scene-gallery">
+                    <ClubScene name="ticket" />
+                    <ClubScene name="team" />
+                    <ClubScene name="pinball" />
+                  </div>
+              </>
+            )}
+            {id === "rating" && (
+              <>
+                <p class="lede">
+                  За каждый значок ты получаешь {pointsPerAward} баллов. Собери три, чтобы занять первое место.
+                </p>
+                <table class="club-rating">
+                  <caption>Клубный зачёт</caption>
+                  <thead><tr><th scope="col">Место</th><th scope="col">Участник</th><th scope="col">Баллы</th></tr></thead>
+                  <tbody data-rating>
+                    {[["Евгений", 25], ["Роман", 20], ["Ты", 0]].map(([name, score], index) => (
+                      <tr data-player={index === 2 ? "self" : undefined}>
+                        <td>{index + 1}</td><th scope="row">{name}</th><td>{score}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p class="rating-note">У Евгения и Романа демонстрационные баллы. <span data-rating-storage>Твой результат сохраняется в этом браузере.</span> При равенстве баллов место общее.</p>
+                <a class="back" href="#achievements">
+                  Посмотреть мой прогресс <Icon name="arrow" size={16} />
+                </a>
+              </>
+            )}
+          </section>
+        ))
+      }
+    </main><footer>
+      <span>ИИнициатива <i>/</i> ИИ-клуб Президентской академии</span><span
+        >Демоверсия практикума</span>
+    </footer>
+    <script>
+      import "../scripts/demo";
+    </script></body>
+</html>

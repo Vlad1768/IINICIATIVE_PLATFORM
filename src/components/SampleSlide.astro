@@ -1,0 +1,28 @@
+<figure class="slide-demo">
+  <div class="slide-sheet">
+    <div class="slide-kicker">Юридическая психология · Схема опыта</div>
+    <h4>Группы видят одну сцену при разном освещении</h4>
+    <div class="conditions">
+      {["Яркий свет", "Слабый свет"].map((light, i) => <div class="condition">
+        <div class:list={["scene", i === 1 && "dim"]} aria-hidden="true"><i></i><b></b></div>
+        <small>Группа {i + 1}</small><strong>{light}</strong>
+      </div>)}
+    </div>
+    <p><b>Одинаковые вопросы обеим группам.</b> Сколько деталей верно назовёт каждая?</p>
+  </div>
+  <figcaption><strong>Что сказать вслух.</strong> «Меняем освещение, а сцену и вопросы оставляем одинаковыми. Только когда сравним ответы, сможем судить о роли света».</figcaption>
+</figure>
+<style>
+.slide-demo { margin: 1.25rem 0 0; }
+.slide-sheet { background: var(--slide-paper); border: 1px solid var(--slide-rule); border-top: .35rem solid var(--slide-heading); padding: clamp(.85rem, 3vw, 2rem); color: var(--slide-text); font-family: Arial, sans-serif; }
+.slide-kicker, .condition small { font-size: .76rem; color: var(--slide-muted); }
+.slide-sheet h4 { font: bold clamp(1.15rem, 2.5vw, 1.95rem)/1.12 Arial, sans-serif; margin: .55rem 0 1rem; max-width: 31ch; }
+.conditions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.condition small, .condition strong { display: block; }
+.scene { background: var(--slide-bright); position: relative; height: clamp(3.4rem, 7vw, 6rem); overflow: hidden; margin-bottom: .4rem; }
+.scene.dim { background: var(--slide-dim); }
+.scene i { position:absolute; bottom:18%; left:24%; width:22%; height:35%; background:var(--slide-figure); }
+.scene b { position:absolute; bottom:18%; left:55%; width:17%; aspect-ratio:1; border-radius:50%; background:var(--slide-object); }
+.slide-sheet p { margin: .9rem 0 0; border-top: 1px solid var(--slide-rule); padding-top:.55rem; }
+figcaption { font-size:.9rem; margin-top:.65rem; }
+</style>

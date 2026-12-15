@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+import { seminar } from "../content/seminar";
+---
+<article class="seminar-card">
+  <div class="seminar-label"><Icon name="book" size={17} />Карточка к семинару</div>
+  <div class="seminar-subject"><span>Предмет</span>{seminar.subject}</div>
+  <div class="card-field-label">Тема</div>
+  <h3>{seminar.topic}</h3>
+  <p class="seminar-summary">{seminar.summary}</p>
+  <details class="seminar-plan">
+    <summary>Открыть краткий план ответа</summary>
+    <dl>{seminar.notes.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+  </details>
+</article>

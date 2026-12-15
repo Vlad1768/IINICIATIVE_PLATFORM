@@ -1,0 +1,30 @@
+---
+import { exam } from "../content/exam";
+---
+<section class="chapter exam-demo" data-exam-demo>
+  <h2>Пример билета</h2>
+  <p>Вопрос уже выбран. Нажми Enter или кнопку, чтобы посмотреть готовый ответ по этому отрывку конспекта.</p>
+  <div class="ticket">
+    <div class="ticket-question">
+      <div class="micro">Юридическая психология</div>
+      <h3>{exam.question}</h3>
+      <details class="ticket-source">
+        <summary>Отрывок конспекта</summary>
+        <p>{exam.source.replace("Учебный фрагмент. ", "")}</p>
+      </details>
+      <button class="button ticket-action" type="button" data-exam-start aria-controls="ticket-answer" aria-expanded="false">
+        <span data-exam-label>Показать ответ</span><kbd aria-hidden="true">Enter ↵</kbd>
+      </button>
+      <span class="ticket-status" role="status" data-exam-status></span>
+    </div>
+    <article id="ticket-answer" class="ticket-answer" aria-labelledby="ticket-answer-heading" hidden>
+      <h3 id="ticket-answer-heading">Ответ на билет</h3>
+      <div data-exam-part><p data-exam-text>Оба метода помогают изучать поведение человека. Главное различие в том, кто задаёт условия, в которых это поведение наблюдают.</p></div>
+      <div data-exam-part><h4>Наблюдение</h4><p data-exam-text>Исследователь заранее решает, что фиксировать, и записывает, как ведут себя люди. Например, несколько свидетелей рассказывают об одном событии. Исследователь отмечает, какие детали вспомнил каждый. Он может описать различия в пересказах, но по одним этим записям трудно установить их причину.</p></div>
+      <div data-exam-part><h4>Эксперимент</h4><p data-exam-text>Исследователь намеренно меняет одно условие и сравнивает результаты. Например, двум группам показывают одну и ту же сцену при разном освещении. Время просмотра и вопросы после него одинаковы. Сравнив, сколько деталей верно воспроизвели участники, можно проверить предположение о роли освещения.</p></div>
+      <div data-exam-part><h4>Дополнительный вопрос</h4><p data-exam-text>Достаточно ли двух групп, чтобы назвать исследование экспериментом? Нет. Если группы просто опросили после события, это ещё не эксперимент. В нашем примере решающий признак в том, что исследователь сам изменил освещение и сравнил пересказы.</p></div>
+      <div class="ticket-recap" data-exam-part><h4>План устного ответа</h4><p data-exam-text>Дай определения двух методов. Покажи разницу на примере со свидетелями. Назови, что меняли в эксперименте и по какому результату сравнивали группы.</p></div>
+    </article>
+  </div>
+  <p class="ticket-library"><a href="#skill-exam">Скилл для подготовки своих билетов</a></p>
+</section>

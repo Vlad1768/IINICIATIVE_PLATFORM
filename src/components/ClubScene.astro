@@ -1,0 +1,21 @@
+---
+const scenes = {
+  campus: ["Кампус на чипе", "Здание Академии на микросхеме"],
+  idea: ["От идеи к эскизу", "Плоттер рисует лампочку в блокноте"],
+  bug: ["Охота на баг", "Курсор ловит жука среди строк кода"],
+  ticket: ["Билет на хакатон", "Светящийся билет с логотипом клуба"],
+  team: ["Сбор команды", "Три участника выбирают роли для хакатона"],
+  pinball: ["Пинбол", "Шарик отскакивает от двух букв И на игровом автомате"],
+} as const;
+interface Props { name: keyof typeof scenes }
+const {name} = Astro.props;
+const [title, description] = scenes[name];
+const path = "/art/scenes/" + name;
+---
+<figure class="club-scene" data-clip={name}>
+  <div class="scene-frame">
+    <video playsinline muted loop disablepictureinpicture preload="none"
+      poster={path + ".webp"} data-src={path + ".mp4"} aria-label={description}></video>
+  </div>
+  <figcaption hidden>{title}</figcaption>
+</figure>
